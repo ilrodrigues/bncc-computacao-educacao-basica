@@ -59,7 +59,18 @@
     el.value=state[key]; el.disabled=key!=='stage' && vals.length===0;
   }
   function refreshFilters(){ ['stage','section','axis','object','competency'].forEach(fillFilter); }
-  function updateCount() { $$('[data-compare-count]').forEach(el=>{el.textContent=state.selected.size}); }
+  function updateCount() { $$('[data-compare-count]').forEach(el=>{el.textContent=state.selected.size}); updateFloatingCompare(); }
+  function updateFloatingCompare() {
+    const button=$('.floating-compare'), top=$('.nav-compare'), dialog=$('#compare-dialog');
+    if(!button||!top||!dialog)return;
+    const bounds=top.getBoundingClientRect();
+    button.hidden=!state.selected.size || (bounds.bottom>0 && bounds.top<window.innerHeight) || dialog.open;
+    $('[data-floating-label]').textContent=state.selected.size===1?'Ver seleção':'Comparar';
+  }
+  window.addEventListener('scroll',updateFloatingCompare,{passive:true});
+  window.addEventListener('resize',updateFloatingCompare);
+  let comparisonOpener=null;
+  $('#compare-dialog').addEventListener('close',()=>{updateFloatingCompare();const target=comparisonOpener&&!comparisonOpener.hidden?comparisonOpener:$('#query');target?.focus({preventScroll:true});});
   function render() {
     refreshFilters(); updateCount();
     const found=state.records.filter(matches), visible=found.slice(0,state.limit);
@@ -109,7 +120,7 @@
     if(expand){const code=expand.dataset.expand;state.expanded.has(code)?state.expanded.delete(code):state.expanded.add(code);render();focusAfter(`[data-expand="${CSS.escape(code)}"]`);}
     if(select){const code=select.dataset.select;state.selected.has(code)?state.selected.delete(code):state.selected.add(code);render();focusAfter(`[data-select="${CSS.escape(code)}"]`);}
     if(more){state.limit+=24;render();}
-    if(open){renderComparison();const dialog=$('#compare-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
+    if(open){comparisonOpener=open;renderComparison();const dialog=$('#compare-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');updateFloatingCompare();}
     if(close){const dialog=$('#compare-dialog');if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
     if(remove){state.selected.delete(remove.dataset.remove);renderComparison();render();}
   });

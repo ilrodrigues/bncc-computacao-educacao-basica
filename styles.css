@@ -21,3 +21,6 @@ body{font-size:1rem}
 .compare-item .detail-prose{text-align:left}
 @media(max-width:680px){.detail-prose{text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage-card{transition:none}}
+.floating-compare{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;background:#163e30;color:#fff;border:0;border-radius:30px;padding:12px 16px;min-height:48px;box-shadow:0 4px 16px #0003;font-weight:700}
+.floating-compare[hidden]{display:none}
+body{padding-bottom:80px}
