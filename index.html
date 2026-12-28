@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta ao documento Computação — Complemento à BNCC.">
+  <title>BNCC Computação | Consulta</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#inicio" aria-label="BNCC Computação, início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-text"><strong>BNCC <span>Computação</span></strong><small>Educação Básica</small></span>
+      </a>
+      <nav aria-label="Navegação principal" class="main-nav">
+        <a href="#consulta" data-nav="consulta">Consultar</a>
+        <a href="#documento" data-nav="documento">O documento</a>
+        <button class="nav-compare" type="button" data-open-compare>Comparar <span class="count" data-compare-count>0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> COMPUTAÇÃO NA EDUCAÇÃO BÁSICA</p>
+          <h1>Explore a BNCC<br><em>de um novo jeito.</em></h1>
+          <p class="hero-intro">Encontre objetivos, habilidades e exemplos do Complemento à BNCC com mais clareza e liberdade para explorar.</p>
+          <form id="hero-search" class="search-field hero-search" role="search">
+            <label class="sr-only" for="hero-query">Buscar por palavra ou código</label>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.1 4.1"/></svg>
+            <input id="hero-query" type="search" placeholder="Busque por palavra ou código" autocomplete="off">
+            <button type="submit">Buscar <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="hero-hint">Exemplo: <button type="button" class="text-link" data-search-example="EI03CO02">EI03CO02</button> <span>ou</span> <button type="button" class="text-link" data-search-example="algoritmos">algoritmos</button></p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-dots"></div><div class="art-arc"></div>
+          <div class="art-panel"><span class="art-eyebrow">EDUCAÇÃO BÁSICA</span><div class="art-bars"><i></i><i></i><i></i></div><div class="art-line"></div><div class="art-blocks"><i></i><i></i><i></i></div><span class="art-tag">BNCC <b>Computação</b></span></div>
+          <div class="art-star">✳</div><div class="art-circle">⌘</div><div class="art-caption">CONHECIMENTO<br><strong>EM CONEXÃO</strong></div>
+        </div>
+      </div>
+      <div class="shell hero-bottom"><span><b>01</b> DOCUMENTO DE REFERÊNCIA</span><span>CONSULTE POR ETAPA <span aria-hidden="true">↓</span></span></div>
+    </section>
+
+    <section class="stage-section shell" aria-labelledby="stage-heading">
+      <div class="section-heading"><div><p class="eyebrow green">COMECE POR AQUI</p><h2 id="stage-heading">Escolha uma etapa</h2></div><p>Explore o documento a partir da etapa de ensino ou encontre um termo específico na busca.</p></div>
+      <div class="stages">
+        <button class="stage-card stage-infantil" type="button" data-stage="Educação Infantil"><span class="stage-num">01 / ETAPA</span><span class="stage-icon" aria-hidden="true">✳</span><strong>Educação <br>Infantil</strong><span class="stage-action">Explorar etapa <b aria-hidden="true">↗</b></span></button>
+        <button class="stage-card stage-fundamental" type="button" data-stage="Ensino Fundamental"><span class="stage-num">02 / ETAPA</span><span class="stage-icon" aria-hidden="true">◈</span><strong>Ensino <br>Fundamental</strong><span class="stage-action">Explorar etapa <b aria-hidden="true">↗</b></span></button>
+        <button class="stage-card stage-medio" type="button" data-stage="Ensino Médio"><span class="stage-num">03 / ETAPA</span><span class="stage-icon" aria-hidden="true">✺</span><strong>Ensino <br>Médio</strong><span class="stage-action">Explorar etapa <b aria-hidden="true">↗</b></span></button>
+      </div>
+    </section>
+
+    <section class="browse-section" id="consulta" aria-labelledby="browse-heading">
+      <div class="shell">
+        <div class="section-heading browse-heading"><div><p class="eyebrow green">ENCONTRE NO DOCUMENTO</p><h2 id="browse-heading">Consulta<span class="heading-dot">.</span></h2></div><p>Combine filtros, explore os resultados e consulte cada trecho no contexto original.</p></div>
+        <div class="browse-layout">
+          <aside class="filters" aria-label="Filtros de consulta">
+            <div class="filter-heading"><div><span class="filter-icon" aria-hidden="true">☷</span><strong>Filtros</strong></div><button type="button" class="clear-link" id="clear-filters">Limpar</button></div>
+            <div class="filter-body" id="filter-body">
+              <label for="filter-stage">Etapa</label><select id="filter-stage"><option value="">Todas as etapas</option></select>
+              <label for="filter-section">Ano ou seção</label><select id="filter-section"><option value="">Todos</option></select>
+              <label for="filter-axis">Eixo</label><select id="filter-axis"><option value="">Todos</option></select>
+              <label for="filter-object">Objeto de conhecimento</label><select id="filter-object"><option value="">Todos</option></select>
+              <label for="filter-competency">Competência específica</label><select id="filter-competency"><option value="">Todas</option></select>
+              <label class="check-label"><input type="checkbox" id="examples-only"><span>Buscar apenas nos exemplos</span></label>
+            </div>
+            <div class="filter-footer"><span aria-hidden="true">✳</span> Os filtros acompanham a organização do documento.</div>
+          </aside>
+          <div class="results-area">
+            <form class="search-field results-search" id="results-search" role="search"><label class="sr-only" for="query">Buscar no documento</label><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.1 4.1"/></svg><input id="query" type="search" placeholder="Busque por palavra ou código" autocomplete="off"><button type="submit" aria-label="Buscar">Buscar <span aria-hidden="true">↗</span></button></form>
+            <div class="results-top"><div><p class="results-overline">EXPLORAR CONTEÚDO</p><h3>Resultados <span id="result-count" aria-live="polite"></span></h3></div><div class="display-controls" role="group" aria-label="Apresentação dos resultados"><button type="button" data-view="list" aria-pressed="true"><span aria-hidden="true">☰</span> Lista</button><button type="button" data-view="table" aria-pressed="false"><span aria-hidden="true">▦</span> Tabela</button></div></div>
+            <p class="source-notice">Transcrição conferida com o PDF original. Consulte o documento para verificar o conteúdo.</p>
+            <div id="active-filters" class="active-filters" aria-live="polite"></div>
+            <div id="results" class="results" aria-live="polite"><div class="status-card">Carregando o documento…</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="document-section shell" id="documento" aria-labelledby="document-heading">
+      <div class="section-heading"><div><p class="eyebrow green">A FONTE ORIGINAL</p><h2 id="document-heading">O documento<span class="heading-dot">.</span></h2></div><p>Navegue pelas seções do documento ou abra o arquivo completo para consultar sua diagramação original.</p></div>
+      <div class="document-layout"><div class="document-info"><span class="document-icon" aria-hidden="true">▤</span><div><p class="eyebrow">DOCUMENTO ORIGINAL</p><h3>Computação<br><em>Complemento à BNCC</em></h3><p>Educação Básica</p></div><a class="document-button" href="BNCCComputaoCompletodiagramado.pdf" target="_blank" rel="noopener">Abrir PDF completo <span aria-hidden="true">↗</span></a></div><div class="document-index"><div class="document-title"><h3>Navegar pelo documento</h3><span>SEÇÕES <span aria-hidden="true">↓</span></span></div><div id="document-sections"><p>Carregando seções…</p></div></div></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><div><strong>BNCC <span>Computação</span></strong><p>Computação na Educação Básica</p></div><p>Conteúdo consultado a partir do documento<br>Computação — Complemento à BNCC.</p><a href="#inicio">Voltar ao início ↑</a></div></footer>
+
+  <dialog id="compare-dialog" class="compare-dialog" aria-labelledby="compare-heading"><div class="dialog-shell"><div class="dialog-header"><div><p class="eyebrow green">CONSULTA LADO A LADO</p><h2 id="compare-heading">Comparação<span class="heading-dot">.</span></h2><p>Os textos exibidos correspondem ao documento original.</p></div><button type="button" class="icon-button" data-close-compare aria-label="Fechar comparação">×</button></div><div id="compare-items" class="compare-items"></div><div class="dialog-footer"><button class="outline-button" type="button" data-close-compare>Voltar à consulta</button></div></div></dialog>
+  <template id="record-template"></template>
+</body>
+</html>
