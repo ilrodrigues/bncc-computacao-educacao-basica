@@ -15,7 +15,24 @@
   function linkPage(page, label) { return `<a href="${escape(source(page))}" target="_blank" rel="noopener">${escape(label || pageLabel(page))} ↗</a>`; }
   function pagesOf(record) { return Array.isArray(record.pages) ? record.pages.filter(Boolean) : []; }
   function sourceLinks(record) { const pages=pagesOf(record); return `<div class="record-source"><span>Fonte:</span>${pages.length ? pages.map(page => linkPage(page)).join('') : linkPage(null,'PDF completo')}</div>`; }
-  function field(label, value) { const t=text(value); return t ? `<div class="detail-group"><dt>${escape(label)}</dt><dd>${escape(t)}</dd></div>` : ''; }
+  function reflow(value) {
+    const lines = text(value).split('\n');
+    let result = '';
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!result) { result = line; continue; }
+      if (!line) { result += '\n\n'; continue; }
+      if (result.endsWith('\n')) { result += line; continue; }
+      const previous = result.split('\n').pop().trim();
+      const item = /^(?:\d+[.)]|\([ivxlcdm]+\)|[•●▪–—])\s*/i.test(line);
+      const heading = /^(?:Computação plugada|Computação desplugada)\s*:/i.test(line);
+      if (previous.endsWith('-')) result += line;
+      else if (item || heading || /:\s*$/.test(previous) || (/[.!?;)]\s*$/.test(previous) && /^[A-ZÁÀÂÃÉÊÍÓÔÕÚÇ]/.test(line))) result += '\n' + line;
+      else result += ' ' + line;
+    }
+    return result;
+  }
+  function field(label, value) { const prose = label === 'Explicação da habilidade' || label === 'Exemplos'; const t=prose ? reflow(value) : text(value); return t ? `<div class="detail-group"><dt>${escape(label)}</dt><dd${prose?' class="detail-prose"':''}>${escape(t)}</dd></div>` : ''; }
   function details(record) {
     return `<div class="record-details"><dl>${field('Eixo',record.axis)}${field('Objeto de conhecimento',record.object_levels?.length ? record.object_levels.join('\n') : record.object)}${field(record.stage==='Ensino Médio'?'Competência específica':'Habilidade',record.competency)}${field(record.stage==='Educação Infantil'?'Objetivo de aprendizagem':'Habilidade',record.title)}${field('Explicação da habilidade',record.explanation)}${field('Exemplos',record.examples)}</dl>${sourceLinks(record)}<div class="record-source"><a href="#registro=${encodeURIComponent(record.code)}">Link para ${escape(record.code)}</a></div></div>`;
   }
